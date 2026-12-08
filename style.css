@@ -77,9 +77,10 @@ h1,h2,h3,h4,p{overflow-wrap:break-word;hyphens:auto}
 
 /* ---------- Seitenkopf mit überlappender Karte ---------- */
 .heroimg{width:100%;height:615px;object-fit:cover;object-position:center 30%;display:block}
-.hero{width:627px;margin:-448px 97px 0 auto;min-height:486px;display:flex;flex-direction:column;padding:40px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.12)}
+.hero{width:627px;margin:-300px 97px 0 auto;min-height:0;display:flex;flex-direction:column;padding:40px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.12)}
 .hero h1{font-size:36px;line-height:1.15;margin:0 0 20px}
-.hero p{margin:0 0 32px;font-weight:700;font-size:19px}
+.hero p{margin:0 0 28px;font-weight:700;font-size:19px}
+.hero p:last-child{margin-bottom:0}
 .hero .act{margin-top:auto}
 .hero .act p{margin:0}
 
@@ -176,7 +177,8 @@ body[data-phase="offen"] span.ph-offen{display:inline-flex}
   .hero h1{font-size:30px}
   .hero .act{margin-top:0}
   .facts{padding:16px 20px}
-  .teaser,.teaser.rev{flex-direction:column-reverse}
+  .teaser,.teaser.rev{flex-direction:column-reverse;align-items:stretch}
+  .teaser .card{min-width:0}
   .teaser img,.teaser.rev img{margin:0;width:100%;aspect-ratio:4/3}
   .teaser .card{margin:-40px 16px 0;padding:32px;flex:none}
   .card h2{font-size:30px}
@@ -193,3 +195,24 @@ body[data-phase="offen"] span.ph-offen{display:inline-flex}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.nav1,.nav2row,.btnrow,.foot,.copy{display:none}.hero{box-shadow:none}.box{box-shadow:none;border:1px solid var(--linie)}}
+
+/* ---------- Karriere-Startseite ---------- */
+.hinweis{background:#f3f5f7;padding:18px 72px;display:flex;align-items:center;justify-content:center;gap:24px;position:relative;font-size:24px}
+.hinweis a{color:var(--rot);font-weight:800;font-style:italic;text-transform:uppercase}
+.hinweis button{position:absolute;right:28px;background:none;border:0;font-size:30px;cursor:pointer;color:var(--text)}
+.h1big{font-size:64px;line-height:1.1;margin:48px 0 96px 223px}
+.kachel{background:#fff;box-shadow:0 2px 16px rgba(0,0,0,.09);display:flex;flex-direction:column}
+.kachel img{width:100%;aspect-ratio:628/352;object-fit:cover;display:block}
+.kachel .bd{padding:24px;display:flex;flex-direction:column;flex:1}
+.kachel h3{font-size:28px;line-height:1.2;margin:0 0 12px}
+.kachel p{margin:0 0 32px;flex:1}
+.neu{align-self:flex-start;background:var(--rot);color:#fff;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;margin-bottom:10px}
+.fragenliste{padding:0 40px;display:flex;flex-direction:column;gap:16px}
+.card p.phase{margin:0 0 40px;font-weight:700}
+@media (max-width:900px){
+  .hinweis{padding:14px 56px 14px 20px;font-size:18px;flex-wrap:wrap;gap:8px 16px;justify-content:flex-start}
+  .h1big{margin:32px 0 48px;font-size:42px}
+  .fragenliste{padding:0}
+}
+
+body:not([data-phase="offen"]) .btnrow{display:none}

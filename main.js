@@ -42,3 +42,9 @@
     }
   }
 })();
+
+// Anmeldehinweis auf der Karriere-Startseite schließen
+(function () {
+  var b = document.querySelector('.hinweis button');
+  if (b) b.addEventListener('click', function () { b.parentNode.style.display = 'none'; });
+})();
