@@ -1,0 +1,195 @@
+/* ==========================================================
+   Projekt Mitgliederentwicklung 2031 – Karriereseite
+   Gestaltung angelehnt an die Seite „Unser Traineeprogramm“
+   Schrift: Hanken Grotesk (SIL Open Font License), lokal eingebunden
+   ========================================================== */
+
+/* ---------- Schrift (lokal, keine Verbindung zu Google) ---------- */
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/hanken-grotesk-latin-700-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:italic;font-weight:800;font-display:swap;src:url(../fonts/hanken-grotesk-latin-800-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/hanken-grotesk-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/hanken-grotesk-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* ---------- Grundlagen ---------- */
+:root{--rot:#e50046;--rot-dunkel:#b8003a;--link:#da0043;--text:#1f1f1f;--grau:#595959;--linie:#ddd;--flaeche:#f5f5f5}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font-family:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--text);line-height:1.5;font-size:20px;background:#fff}
+img{max-width:100%}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--link)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:12px 20px;z-index:10}
+.skip:focus{left:8px;top:8px}
+.page{max-width:1440px;margin:0 auto;background:#fff}
+.in{padding:0 72px}
+.col{max-width:850px;margin:0 auto}
+.lk{color:var(--link);text-decoration:underline}
+.lk:hover{color:#a80033}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;border:2px solid var(--rot);border-radius:999px;padding:14px 32px;font-weight:800;font-style:italic;text-transform:uppercase;font-size:20px;color:var(--rot);background:#fff;cursor:pointer}
+.btn:hover{background:var(--rot);color:#fff}
+.btnf{background:var(--rot);color:#fff}
+.btnf:hover{background:var(--rot-dunkel);border-color:var(--rot-dunkel);color:#fff}
+.btnrow{margin-top:56px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+
+/* ---------- Abschnitte, Raster, Boxen ---------- */
+.sec{margin-top:120px}
+.sech{font-size:22px;font-weight:700;padding-bottom:32px;border-bottom:1px solid var(--linie);margin:0 0 48px}
+.lead{font-size:34px;font-weight:700;line-height:1.2;margin:0 0 40px}
+.g2,.g3,.g4{display:grid;gap:40px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.box{background:#fff;box-shadow:0 2px 16px rgba(0,0,0,.09);padding:32px}
+.box.flach{background:var(--flaeche);box-shadow:none}
+.box.top{border-top:4px solid var(--rot)}
+.t{font-size:24px;font-weight:700;line-height:1.25}
+p{margin:0 0 16px}
+h1,h2,h3,h4,p{overflow-wrap:break-word;hyphens:auto}
+.box p:last-child,.g2>div>p:last-child,.col p:last-child{margin-bottom:0}
+.t{margin:0 0 12px}
+.col p{margin:0 0 24px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--rot);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.lab{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--grau);font-weight:700;margin:0 0 8px}
+.lab.rot{color:var(--link)}
+.intro{max-width:850px;margin:0 0 48px}
+
+/* ---------- Navigation ---------- */
+.nav1{background:#f3f5f7;padding:14px 72px;display:flex;align-items:center;gap:40px;font-size:17px;flex-wrap:wrap}
+.nav1 a{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.nav1 .grow{flex:1}
+.nav1 .mw{color:var(--rot);font-style:italic;font-weight:800;text-transform:uppercase;font-size:21px}
+.nav2row{display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:8px}
+.nav2{display:flex;gap:44px;font-size:21px}
+.nav2 a{font-weight:700}
+.nav2 a.aktiv{border-bottom:3px solid var(--rot);padding-bottom:6px;margin-bottom:-9px}
+.nav2 small,.nav1 small{font-size:13px}
+.logo{width:137px;height:137px;display:block}
+.crumbs{font-size:16px;color:var(--grau);margin:8px 0 32px}
+.crumbs a{color:var(--grau)}
+.crumbs a:hover{color:var(--link)}
+.crumbs i{color:var(--rot);font-style:normal;margin:0 8px}
+.crumbs b{color:var(--text);font-weight:400}
+
+/* ---------- Seitenkopf mit überlappender Karte ---------- */
+.heroimg{width:100%;height:615px;object-fit:cover;object-position:center 30%;display:block}
+.hero{width:627px;margin:-448px 97px 0 auto;min-height:486px;display:flex;flex-direction:column;padding:40px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.12)}
+.hero h1{font-size:36px;line-height:1.15;margin:0 0 20px}
+.hero p{margin:0 0 32px;font-weight:700;font-size:19px}
+.hero .act{margin-top:auto}
+.hero .act p{margin:0}
+
+/* ---------- Eckdaten ---------- */
+.facts{padding:40px 48px}
+.facts .g3{gap:0}
+.fact{padding:20px 24px 20px 0;border-bottom:1px solid var(--linie)}
+.fact .v{font-size:24px;font-weight:700}
+.fact .s{font-size:16px;color:var(--grau);margin-top:2px}
+.fact a.s{display:inline-block;color:var(--link);text-decoration:underline}
+.factnote{margin:24px 0 0;font-size:17px}
+
+/* ---------- Teaser (Bild + überlappende Karte) ---------- */
+.teaser{display:flex;align-items:center}
+.teaser .card{flex:0 0 55%;background:#fff;padding:64px 72px;box-shadow:0 4px 24px rgba(0,0,0,.10);position:relative;z-index:1}
+.teaser img{flex:1;min-width:0;margin-left:-5%;aspect-ratio:648/555;object-fit:cover;display:block}
+.teaser.rev{flex-direction:row-reverse}
+.teaser.rev img{margin-left:0;margin-right:-5%}
+.card h2{font-size:38px;line-height:1.1;margin:0 0 28px}
+.card p{margin:0 0 16px}
+.card .btn{margin-top:24px}
+.termine{font-weight:700}
+
+/* ---------- Zitat ---------- */
+.quote{display:flex;gap:48px;align-items:center;flex-wrap:wrap;padding:48px 56px}
+.quote img{width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:center 25%;flex:none}
+.quote>div{flex:1 1 520px}
+.quote blockquote{font-size:28px;line-height:1.35;font-weight:700;margin:0 0 16px}
+.quote p{margin:0;color:var(--grau)}
+
+/* ---------- Zeitstrahl ---------- */
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:2px solid var(--rot);padding-top:28px;margin:56px 0 0;padding-left:0;list-style:none}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;top:-40px;left:0;width:16px;height:16px;border-radius:50%;background:var(--rot);border:3px solid #fff}
+.tl .w{font-weight:700;color:var(--link);margin-bottom:4px}
+.tl .d{font-size:18px}
+
+/* ---------- FAQ ---------- */
+.faq{border-bottom:1px solid var(--linie)}
+.faq details{border-top:1px solid var(--linie)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:21px;display:flex;justify-content:space-between;gap:24px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--rot);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0;padding:0 0 24px;max-width:900px}
+
+/* ---------- Fuß ---------- */
+.foot{margin-top:140px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.foot h4{font-size:21px;margin:0 0 24px}
+.foot a{display:block;font-size:17px;margin-bottom:16px}
+.foot p{font-size:17px;margin:0 0 16px}
+.foot a.mw{color:var(--rot);font-style:italic;font-weight:800;text-transform:uppercase;font-size:22px}
+.copy{position:relative;height:200px;margin-top:48px}
+.copy .in{font-size:17px;color:#6e6e6e}
+.copy .in a{display:inline;color:#6e6e6e}
+.corner{position:absolute;right:0;bottom:0;width:340px;height:150px;background:var(--rot);clip-path:polygon(0 31%,100% 0,100% 100%,4% 100%);color:#fff;font-weight:700;font-size:17px;line-height:1.1;padding:56px 0 0 16px}
+
+/* ---------- Zustand der Bewerbungsphase (gesteuert über <body data-phase>) ---------- */
+.ph-vor,.ph-offen,.ph-nach{display:none}
+body[data-phase="vor"] .ph-vor,
+body[data-phase="offen"] .ph-offen,
+body[data-phase="nach"] .ph-nach{display:block}
+body[data-phase="offen"] a.ph-offen,
+body[data-phase="offen"] span.ph-offen{display:inline-flex}
+
+/* ---------- Vergleichsseite ---------- */
+.vg{max-width:1180px;margin:0 auto;padding:0 32px;font-size:18px;line-height:1.55}
+.vg h1{font-size:40px;line-height:1.1;margin:0 0 20px}
+.vg .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;padding:22px 0;border-bottom:1px solid var(--linie)}
+.vg .row.kopf{border-top:1px solid var(--text);border-bottom:2px solid var(--text);font-size:24px;font-weight:700}
+.vg .row .lab{grid-column:1/-1;font-size:14px;margin:0 0 6px}
+.vg .row.ende{border-bottom:0;padding-top:40px}
+.vg .btn{font-size:16px;padding:12px 28px}
+
+/* ---------- Tablet / Mobil ---------- */
+@media (max-width:1100px){
+  .in{padding:0 40px}.nav1{padding:14px 40px;gap:24px}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:56px}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  body{font-size:18px}
+  .in{padding:0 20px}.nav1{padding:12px 20px}
+  .sec{margin-top:80px}
+  .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+  .g2,.g3,.g4{gap:24px}
+  .lead{font-size:26px}
+  .nav2{display:none}
+  .nav2row{justify-content:flex-end}
+  .heroimg{height:320px}
+  .hero{margin:-60px 16px 0;width:auto;min-height:0;padding:28px}
+  .hero h1{font-size:30px}
+  .hero .act{margin-top:0}
+  .facts{padding:16px 20px}
+  .teaser,.teaser.rev{flex-direction:column-reverse}
+  .teaser img,.teaser.rev img{margin:0;width:100%;aspect-ratio:4/3}
+  .teaser .card{margin:-40px 16px 0;padding:32px;flex:none}
+  .card h2{font-size:30px}
+  .quote{padding:28px 24px;gap:24px}
+  .quote blockquote{font-size:22px}
+  .tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:2px solid var(--rot);padding:0 0 0 24px;row-gap:32px}
+  .tl li::before{top:2px;left:-36px}
+  .btn{font-size:17px;padding:12px 24px}
+  .foot{grid-template-columns:minmax(0,1fr);margin-top:80px}
+  .corner{width:220px;height:110px;padding-top:40px}
+  .vg .row{grid-template-columns:minmax(0,1fr);gap:12px}
+  .vg .row .lab{margin:0}
+  .vg h1{font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.nav1,.nav2row,.btnrow,.foot,.copy{display:none}.hero{box-shadow:none}.box{box-shadow:none;border:1px solid var(--linie)}}
