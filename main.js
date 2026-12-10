@@ -5,7 +5,7 @@
 
   var CONFIG = {
     // Link zur Ausschreibung im Jobportal. Solange leer, springen die Buttons zum Abschnitt „Von der Bewerbung zur Einstellung“.
-    APPLY_URL: '',
+    APPLY_URL: 'https://jobs.verdi.de/',
     // Bewerbungsfenster (Europe/Berlin): Zustand der Seite wird automatisch aus dem Datum abgeleitet.
     OPEN_FROM: '2026-12-22',   // erster Bewerbungstag
     OPEN_UNTIL: '2027-01-26'   // letzter Bewerbungstag (einschließlich)

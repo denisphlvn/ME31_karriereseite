@@ -49,7 +49,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .box.top{border-top:4px solid var(--rot)}
 .t{font-size:24px;font-weight:700;line-height:1.25}
 p{margin:0 0 16px}
-h1,h2,h3,h4,p{overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3,h4,p{overflow-wrap:break-word;hyphens:manual}
+p{text-wrap:pretty}
 .box p:last-child,.g2>div>p:last-child,.col p:last-child{margin-bottom:0}
 .t{margin:0 0 12px}
 .col p{margin:0 0 24px}
@@ -163,6 +164,7 @@ body[data-phase="offen"] span.ph-offen{display:inline-flex}
   .tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:56px}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-width:600px){h1,h2,h3,h4,p{hyphens:auto}}
 @media (max-width:900px){
   body{font-size:18px}
   .in{padding:0 20px}.nav1{padding:12px 20px}
@@ -216,3 +218,6 @@ body[data-phase="offen"] span.ph-offen{display:inline-flex}
 }
 
 body:not([data-phase="offen"]) .btnrow{display:none}
+.liste{margin:0;padding-left:20px}
+.liste li{margin-bottom:12px}
+.liste li:last-child{margin-bottom:0}
