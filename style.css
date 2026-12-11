@@ -236,3 +236,5 @@ body[data-phase="vor"] a.ph-aktiv,body[data-phase="offen"] a.ph-aktiv{display:in
 .dl p{margin:0 0 12px}
 .dl .dllinks{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;font-weight:700}
 @media (max-width:900px){.btnxl{font-size:18px;padding:14px 28px}}
+
+.bw-hinweis,.hero .act p.bw-hinweis{margin:12px 0 0;font-size:16px;font-weight:700;color:var(--rot-dunkel)}
