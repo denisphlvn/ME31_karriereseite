@@ -224,3 +224,15 @@ body:not([data-phase="offen"]) .btnrow{display:none}
 .anf{padding:28px}
 .anf .t{font-size:21px}
 .anf p{font-size:18px}
+
+/* Bewerben-Button und Download Ehrenamtslebenslauf */
+.ph-aktiv{display:none}
+body[data-phase="vor"] .ph-aktiv,body[data-phase="offen"] .ph-aktiv{display:block}
+body[data-phase="vor"] a.ph-aktiv,body[data-phase="offen"] a.ph-aktiv{display:inline-flex}
+.btnxl{font-size:22px;padding:18px 44px;box-shadow:0 6px 18px rgba(227,0,69,.28)}
+.hero .act p.ehl-tipp{margin:18px 0 0;font-weight:400;font-size:16px}
+.ehl-tipp a{font-weight:700}
+.dl{border-left:4px solid var(--rot);background:#f6f6f6;padding:20px 24px;margin:0 0 28px}
+.dl p{margin:0 0 12px}
+.dl .dllinks{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;font-weight:700}
+@media (max-width:900px){.btnxl{font-size:18px;padding:14px 28px}}
