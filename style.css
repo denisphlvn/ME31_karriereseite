@@ -221,3 +221,6 @@ body:not([data-phase="offen"]) .btnrow{display:none}
 .liste{margin:0;padding-left:20px}
 .liste li{margin-bottom:12px}
 .liste li:last-child{margin-bottom:0}
+.anf{padding:28px}
+.anf .t{font-size:21px}
+.anf p{font-size:18px}
